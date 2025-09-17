@@ -22,11 +22,10 @@ dnf5 install -y git
 
 git clone https://github.com/morrownr/rtw89 /tmp/rtw89
 cd /tmp/rtw89
+KERNEL_VER=$(rpm -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel-devel)
 dkms install $PWD \
-  --kernelsourcedir /usr/src/kernels/6.16.4-107.bazzite.fc42.x86_64 \
-  -k 6.16.4-107.bazzite.fc42.x86_64
-#make clean modules
-#make install
+  --kernelsourcedir /usr/src/kernels/%{KERNEL_VER} \
+  -k %{KERNEL_VER}
 make install_fw
 cp -v rtw89.conf /etc/modprobe.d/
 if mokutil --sb-state >/dev/null 2>&1; then
